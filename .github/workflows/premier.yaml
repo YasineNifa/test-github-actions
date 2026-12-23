@@ -16,10 +16,18 @@ jobs:
     steps:
       - run: echo "secret du job 1" > message.txt
       - run: cat message.txt       # fonctionne : même machine
+      - uses: actions/upload-artifact@v4     # dépose le fichier dans l'espace commun
+        with:
+          name: message
+          path: message.txt
+          retention-days: 1
 
   suite:
     needs: bonjour                 # attend, mais ne transmet pas les fichiers
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - run: cat message.txt       # échoue : machine neuve
+      - uses: actions/download-artifact@v5   # récupère le fichier
+        with:
+          name: message
+      - run: cat message.txt       # fonctionne grâce à l'artifact
