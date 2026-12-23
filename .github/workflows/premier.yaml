@@ -14,4 +14,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5             # couper un job bloqué
     steps:
-      - run: echo "Bonjour $GITHUB_ACTOR" test 2
+      - run: echo "secret du job 1" > message.txt
+      - run: cat message.txt       # fonctionne : même machine
+
+  suite:
+    needs: bonjour                 # attend, mais ne transmet pas les fichiers
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: cat message.txt       # échoue : machine neuve
