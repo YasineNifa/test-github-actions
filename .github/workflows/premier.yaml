@@ -1,0 +1,17 @@
+# .github/workflows/premier.yml
+name: Premier workflow
+on:
+  push:
+    paths-ignore: ["**.md"]        # rien si seule la doc change
+  workflow_dispatch:               # bouton « Run workflow »
+
+concurrency:
+  group: premier-${{ github.ref }}
+  cancel-in-progress: true         # garder seulement le dernier passage
+
+jobs:
+  bonjour:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5             # couper un job bloqué
+    steps:
+      - run: echo "Bonjour $GITHUB_ACTOR"
